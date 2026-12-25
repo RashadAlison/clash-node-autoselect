@@ -1,0 +1,7 @@
+{
+  "controller_url": "http://127.0.0.1:9097",
+  "mixed_proxy": "http://127.0.0.1:7897",
+  "groups": [],
+  "selection_mode": "linked",
+  "skip_unpinned_codex_canary": true
+}

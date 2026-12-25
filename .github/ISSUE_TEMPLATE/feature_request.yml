@@ -1,0 +1,23 @@
+name: 功能建议
+description: 讨论新功能或选点策略改进
+title: "[建议] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景
+      description: 目前哪一步不方便？请使用虚构的节点和策略组名称。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望的结果
+      description: 描述一个可以通过模拟数据验证的例子。
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 兼容性与风险
+      description: 是否改变默认选点、请求量、权限、资源占用或现有配置？遇到失败时应如何恢复？

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=节点优选
+Comment=查看连接质量、切换记录和手选保护
+Exec=@BIN@/node-ui
+Icon=@BIN@/node-autoselect.svg
+Terminal=false
+StartupNotify=true
+Categories=Network;Monitor;

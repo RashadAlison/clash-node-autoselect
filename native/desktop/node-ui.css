@@ -1,0 +1,115 @@
+.dashboard {
+    background: #f4f6f5;
+    color: #203733;
+    font: 10pt "Noto Sans CJK SC", "Sans";
+}
+.dashboard headerbar {
+    background: #fcfdfc;
+    border-bottom: 1px solid #dce4e1;
+    min-height: 48px;
+    padding: 1px 12px;
+    box-shadow: none;
+    color: #193832;
+}
+.dashboard .brand { font-weight: bold; font-size: 12pt; }
+.dashboard button, .dashboard entry {
+    color: #2a433e;
+    font-size: 10pt;
+    background: #ffffff;
+    border-radius: 7px;
+    border: 1px solid #d6dfdc;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    min-height: 28px;
+    padding: 2px 10px;
+}
+.dashboard button:hover { background: #edf6f2; border-color: #91bfb2; }
+.dashboard button:active { background: #d5eee5; }
+.dashboard entry:focus, .dashboard button:focus { border-color: #268775; }
+.dashboard headerbar button { border: 0; background: transparent; margin: 0; padding: 3px 7px; }
+.dashboard headerbar button:hover { background: #e5efec; }
+.dashboard .nav { background: #eaf0ee; padding: 3px; border-radius: 8px; }
+.dashboard .nav button { color: #506660; padding: 0 17px; border-radius: 6px; }
+.dashboard .nav button:checked { color: #086253; background: #ffffff; font-weight: bold; box-shadow: 0 1px 2px alpha(#21463a, 0.14); }
+.dashboard .hero { padding: 15px 22px; background: #10574f; border-radius: 12px; }
+.dashboard .hero.offline { background: #485f5c; }
+.dashboard .hero.route-warning { background: #555137; }
+.dashboard .hero.route-down { background: #773a33; }
+.dashboard .route-warning .hero-status { color: #ffdf95; }
+.dashboard .route-down .hero-status { color: #ffd4c7; }
+.dashboard .metric-note { color: #c6dfda; font-size: 9pt; }
+.dashboard .metric-note.older { color: #ffdf95; }
+.dashboard .secondary.caution, .dashboard .status.caution { color: #895611; }
+.dashboard .latency.muted-delay { color: #687b77; }
+.dashboard .hero separator { background: alpha(#d6fff1, 0.21); min-width: 1px; margin: 9px 0; }
+.dashboard .hero-status { color: #8defbd; font-weight: bold; font-size: 9pt; }
+.dashboard .offline .hero-status { color: #f6d8ab; }
+.dashboard .hero-title, .dashboard .metric { color: #ffffff; font-size: 17pt; font-weight: bold; }
+.dashboard .hero-detail { color: #cae8de; font-size: 9.5pt; }
+.dashboard .protection { padding: 5px 12px; margin-top: 9px; background: #fff2d9; border-radius: 8px; }
+.dashboard .warning { color: #835017; }
+.dashboard .notice { margin-top: 9px; background: #fbece7; color: #913b20; padding: 7px 12px; border-radius: 8px; }
+.dashboard .notice.working { background: #e4f1f6; color: #205771; }
+.dashboard .notice.done { background: #e1f5eb; color: #08634b; }
+.dashboard .table { border: 1px solid #dbe4e0; background: #fff; border-radius: 9px; }
+.dashboard .heading { border-radius: 9px 9px 0 0; border-bottom: 1px solid #e0e8e5; background: #eaf0ee; padding: 8px 16px; }
+.dashboard .small { color: #4c635e; font-size: 9.5pt; font-weight: 500; }
+.dashboard .node-row { border-bottom: 1px solid #edf1ef; padding: 8px 16px; background: #ffffff; }
+.dashboard .node-row:hover { background: #f6f9f8; }
+.dashboard .node-row.current { background: #ecf5fa; box-shadow: inset 3px 0 #357994; }
+.dashboard .node-name { color: #183830; font-weight: bold; font-size: 10.5pt; }
+.dashboard .secondary, .dashboard .muted { color: #687b77; font-size: 9pt; }
+.dashboard .region, .dashboard .status { color: #546963; }
+.dashboard .latency { font-weight: bold; color: #875419; }
+.dashboard .good, .dashboard .fast { color: #06795f; }
+.dashboard .bad { color: #b44531; }
+.dashboard .switch { color: #096f5c; padding: 0 8px; min-height: 27px; border-color: #b7d7cc; }
+.dashboard .switch:disabled { color: #72847f; border-color: transparent; background: transparent; }
+.dashboard .current .switch:disabled { color: #215e78; font-weight: bold; }
+.dashboard list { background: #fff; }
+.dashboard button.probe-usage {
+    color: #096653;
+    background: #e3f2ec;
+    border-color: #cde4da;
+    min-height: 22px;
+    padding: 0 10px;
+    font-size: 9pt;
+}
+.dashboard button.probe-usage:hover, .dashboard button.probe-usage:focus { border-color: #268775; }
+.probe-summary { background: #ffffff; border-radius: 9px; border: 1px solid #dbe4e0; padding: 14px 16px; }
+.probe-summary progressbar trough { background: #dfede8; border: 0; min-height: 6px; }
+.probe-summary progressbar progress { background: #12816a; border: 0; min-height: 6px; }
+
+.dashboard .heading button.sort-heading {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+}
+.dashboard .heading button.sort-heading:hover { background: #d8e8e2; }
+.dashboard .heading button.sort-heading:focus { box-shadow: inset 0 -1px #398071; }
+.dashboard .rate { color: #294e45; font-weight: 500; }
+.dashboard .rate.bad { color: #b44531; }
+
+.pool-editor { background: #f4f6f5; color: #203733; }
+.pool-editor treeview.view:selected { background: #e1f5eb; color: #08634b; }
+.pool-editor button.suggested-action:not(:disabled) {
+    background: #096f5c;
+    border-color: #096f5c;
+    color: #ffffff;
+    text-shadow: none;
+}
+.pool-editor button.suggested-action:hover:not(:disabled) { background: #08574c; }
+.pool-editor .invalid { color: #b44531; }
+.pool-editor .pool-title { font-size: 14pt; font-weight: bold; color: #193832; }
+.pool-editor .preview-title { font-size: 11pt; font-weight: bold; }
+.pool-editor .muted { color: #59736d; font-size: 9.5pt; }
+.pool-editor .count { font-weight: bold; color: #08634b; background: #dcefe8; padding: 4px 10px; border-radius: 12px; }
+.pool-editor notebook > header { background: transparent; border-bottom: 1px solid #d2e1dc; }
+.pool-editor notebook > header tab { min-height: 34px; color: #526b64; padding: 0 8px; margin: 0; }
+.pool-editor notebook > header tab:checked { color: #08634b; font-weight: bold; box-shadow: inset 0 -2px #12816a; }
+.pool-editor .batch { color: #146656; background: #f9fdfa; text-shadow: none; border-color: #ccddd7; min-height: 24px; padding: 1px 9px; }
+.pool-editor .batch:hover { background: #e1f5eb; }

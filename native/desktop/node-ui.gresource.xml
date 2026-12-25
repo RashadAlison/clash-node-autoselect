@@ -1,0 +1,6 @@
+<gresources>
+  <gresource prefix="/org/clashnode/desktop">
+    <file>node-ui.css</file>
+    <file>node-autoselect.svg</file>
+  </gresource>
+</gresources>

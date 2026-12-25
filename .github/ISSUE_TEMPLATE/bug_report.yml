@@ -1,0 +1,42 @@
+name: 报告问题
+description: 提供可复现的故障、异常行为或兼容性问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: "请用模拟节点复现。不要粘贴真实配置、订阅链接、密钥、主机地址、用户名或整段日志。"
+  - type: input
+    id: environment
+    attributes:
+      label: 环境与版本
+      description: 系统、CPU 架构、桌面环境、项目版本或提交号，以及相关组件的版本。
+      placeholder: "例如 Linux x86_64、XFCE、原生版 2.0.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 用最少的步骤说明触发条件，可附去除个人信息的模拟数据。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际行为
+      description: 包含发生频率、是否可恢复，以及必要的脱敏错误摘要。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前核对
+      options:
+        - label: 我已检查正文和所有附件，移除了个人信息与真实连接配置。
+          required: true

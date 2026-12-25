@@ -1,0 +1,42 @@
+[Unit]
+Description=Local proxy liveness and privileged recovery
+Wants=network-online.target clash-native.service
+After=network-online.target docker.service clash-verge-service.service clash-native.service
+Conflicts=clash-node-autoselect-monitor.service
+ConditionPathExists=/etc/clash-node-autoselect/native-owner
+StartLimitIntervalSec=60s
+StartLimitBurst=8
+
+[Service]
+Type=exec
+User=root
+Group=@GROUP@
+Environment=GOMAXPROCS=2
+Environment=GOMEMLIMIT=14MiB
+ExecStart=@BIN@/node-agent --guard
+# SIGTERM and SIGINT are handled gracefully. Explicit stops stay stopped.
+Restart=always
+RestartSec=2s
+RestartSteps=4
+RestartMaxDelaySec=60s
+TimeoutStopSec=45s
+RuntimeDirectory=clash-node-autoselect
+RuntimeDirectoryMode=0770
+# Automatic recovery must not remove a pending maintenance marker.
+RuntimeDirectoryPreserve=restart
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run/clash-node-autoselect @HOME@/.local/state/clash-headless @HOME@/.local/state/clash-node-autoselect @HOME@/.local/share/io.github.clash-verge-rev.clash-verge-rev/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+SystemCallArchitectures=native
+[Install]
+WantedBy=multi-user.target

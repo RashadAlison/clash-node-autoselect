@@ -1,0 +1,112 @@
+name: Offline checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+  GOPROXY: "off"
+
+jobs:
+  backend:
+    name: Shared backend (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - name: Check the Git index for private data
+        if: runner.os == 'Linux'
+        run: go run ./tools/check-public
+      - name: Build, vet and test the shared backend
+        run: |
+          go build ./...
+          go vet ./...
+          go test -timeout 90s ./...
+      - name: Verify a switch, rollback and resume over the desktop pipe
+        run: |
+          agent="$RUNNER_TEMP/node-agent"
+          if [[ "$RUNNER_OS" == Windows ]]; then agent="$agent.exe"; fi
+          go build -o "$agent" ./native
+          go run ./native/examples/demo-client "$agent"
+
+  linux-release:
+    name: Linux service and GTK package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CGO_ENABLED: "1"
+      TMPDIR: /tmp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libsqlite3-dev libyaml-dev desktop-file-utils \
+            valac libgtk-3-dev libjson-glib-dev libglib2.0-dev-bin libx11-dev \
+            xvfb xauth xdotool dbus-daemon libglib2.0-bin fonts-noto-cjk
+      - name: Run race tests and verify the local package
+        run: |
+          version=$(go run ./native --version)
+          work=$(mktemp -d)
+          bash native/release/build.sh "$work/$version"
+          cp -r native/desktop "$work/desktop"
+          cp "$work/$version"/{node-ui,node-tray,node-autoselect.svg} "$work/desktop/"
+          go test -tags linuxservice -c -o "$work/desktop/fixture" ./native/backend
+          go vet -tags desktopbench ./native/desktop/bench
+          bash "$work/desktop/bench.sh" backend menu pool probes
+
+  deployment:
+    name: Linux native upgrade, rollback and provider profile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+      - name: Check deployment entry points, scripts and templates
+        run: |
+          for script in deploy.sh native/desktop/*.sh native/release/*.sh; do
+            bash -n "$script"
+          done
+          ./deploy.sh --native --help >/dev/null
+          ./deploy.sh --help >/dev/null
+          go test -count=1 ./tools/check-public
+      - name: Check isolated migration, upgrade and rollback scenarios
+        run: go test -count=1 -timeout 90s ./native/release/deploy
+      - name: Test the provider profile
+        run: node --test test_provider_profile.js

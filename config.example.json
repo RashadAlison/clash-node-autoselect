@@ -1,0 +1,15 @@
+{
+  "controller_url": "http://127.0.0.1:9097",
+  "mixed_proxy": "http://127.0.0.1:7897",
+  "clash_config": "~/.local/share/io.github.clash-verge-rev.clash-verge-rev/clash-verge.yaml",
+  "groups": [],
+  "selection_mode": "linked",
+  "exit_pool": [],
+  "primary_codex_canary": null,
+  "skip_unpinned_codex_canary": true,
+  "cpa_base_url": "http://127.0.0.1:8317/v1",
+  "cpa_api_key_file": "~/.config/clash-node-autoselect/cpa-api-key",
+  "cpa_auth_dir": "~/.config/cli-proxy-api/auths",
+  "cpa_log_file": "~/.local/state/cli-proxy-api/main.log",
+  "chatgpt_canary_model": "example-model"
+}

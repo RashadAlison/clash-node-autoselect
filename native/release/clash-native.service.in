@@ -1,0 +1,43 @@
+[Unit]
+Description=Clash node selection agent
+Wants=network-online.target
+After=network-online.target clash-verge-service.service
+Conflicts=clash-node-autoselect.service clash-node-autoselect-recover.service clash-node-autoselect.timer clash-node-autoselect-monitor.service
+ConditionPathExists=/etc/clash-node-autoselect/native-owner
+StartLimitIntervalSec=60s
+StartLimitBurst=8
+
+[Service]
+Type=exec
+User=@USER@
+Group=@GROUP@
+Environment=HOME=@HOME@
+Environment=LANG=C.UTF-8
+Environment=GOMAXPROCS=3
+Environment=GOMEMLIMIT=23MiB
+ExecStart=@BIN@/node-agent --daemon --socket /run/clash-node-autoselect-native/control.sock
+# SIGTERM and SIGINT are handled gracefully. Explicit stops stay stopped.
+Restart=always
+RestartSec=2s
+RestartSteps=4
+RestartMaxDelaySec=60s
+TimeoutStopSec=75s
+Nice=5
+UMask=0077
+RuntimeDirectory=clash-node-autoselect-native
+RuntimeDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@HOME@/.local/state/clash-node-autoselect @HOME@/.local/state/clash-headless
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+[Install]
+WantedBy=multi-user.target

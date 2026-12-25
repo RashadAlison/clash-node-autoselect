@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=节点优选托盘
+Exec=@BIN@/node-tray
+Icon=@BIN@/node-autoselect.svg
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+Categories=Network;Monitor;
